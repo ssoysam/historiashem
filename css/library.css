@@ -1,111 +1,276 @@
-  #home {
-  align-items: center;
+#home {
+  align-items: flex-start;
   justify-content: center;
   background:
-    radial-gradient(circle at 50% 12%, rgba(255,255,255,0.07), transparent 32%),
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,0.09), transparent 28%),
+    linear-gradient(180deg, rgba(8,14,23,0.9), rgba(3,5,9,0.98)),
     #050505;
 }
 
-.home-content {
-  width: min(760px, 100%);
+.home-content.home-shell {
+  width: min(920px, 100%);
+  padding-block: 22px 34px;
 }
 
-/* Biblioteca en recuadros/cards */
+.home-hero {
+  margin-bottom: 20px;
+}
+
+.home-hero h2 {
+  margin-bottom: 10px;
+}
+
+.library-switcher {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 22px;
+  background: rgba(255,255,255,0.035);
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.library-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  padding: 12px 18px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.library-tab.active {
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+  color: var(--text);
+  border-color: rgba(255,255,255,0.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 8px 22px rgba(0,0,0,0.22);
+}
+
+.library-tab:active {
+  transform: scale(0.98);
+}
+
+.library-panel {
+  margin-top: 20px;
+}
+
+.library-panel[hidden] {
+  display: none !important;
+}
+
 .library {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  margin-top: 30px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
-/* En pantallas más grandes se acomoda en 2 columnas */
-@media (min-width: 680px) {
-  .library {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.library-experiences {
+  grid-template-columns: 1fr;
 }
 
 .chapter-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   width: 100%;
-  min-height: 190px;
-  border: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 82% 16%, rgba(255,255,255,0.08), transparent 34%),
-    linear-gradient(180deg, var(--glass), rgba(255,255,255,0.018));
-  color: var(--text);
-  border-radius: 30px;
-  padding: 24px;
+  min-height: 192px;
+  border: 1px solid rgba(255,255,255,0.11);
+  border-radius: 28px;
+  padding: 18px;
   text-align: left;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
+  gap: 18px;
   cursor: pointer;
-  transition:
-    border 200ms ease,
-    background 200ms ease,
-    transform 200ms ease,
-    box-shadow 200ms ease;
-  backdrop-filter: blur(18px);
+  color: var(--text);
+  background:
+    radial-gradient(circle at 82% 12%, rgba(255,255,255,0.08), transparent 34%),
+    linear-gradient(180deg, rgba(16,24,38,0.78), rgba(4,8,15,0.95));
+  backdrop-filter: blur(16px);
   box-shadow:
-    0 24px 70px rgba(0,0,0,0.32),
-    inset 0 1px 0 rgba(255,255,255,0.09);
+    0 18px 48px rgba(0,0,0,0.30),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, filter 220ms ease;
 }
 
 .chapter-card:hover {
-  border-color: rgba(255,255,255,0.28);
-  background:
-    radial-gradient(circle at 82% 16%, rgba(255,255,255,0.12), transparent 34%),
-    var(--glass-strong);
   transform: translateY(-3px);
+  border-color: rgba(255,255,255,0.22);
   box-shadow:
-    0 30px 90px rgba(0,0,0,0.42),
+    0 28px 70px rgba(0,0,0,0.38),
     inset 0 1px 0 rgba(255,255,255,0.12);
 }
 
-.chapter-card.locked {
-  opacity: 0.45;
-  cursor: default;
+
+
+
+
+.chapter-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 86% 16%, rgba(255,255,255,0.16), transparent 24%),
+    radial-gradient(circle at 12% 16%, rgba(255,255,255,0.12), transparent 28%);
+  pointer-events: none;
 }
 
-.chapter-card.locked:hover {
-  transform: none;
-  border-color: var(--line);
-  background:
-    radial-gradient(circle at 82% 16%, rgba(255,255,255,0.08), transparent 34%),
-    linear-gradient(180deg, var(--glass), rgba(255,255,255,0.018));
-}
+
 
 .chapter-number {
-  width: 54px;
-  height: 54px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.24);
   display: grid;
   place-items: center;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 300;
-  background: rgba(255,255,255,0.045);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  background: rgba(18,18,18,0.34);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
 }
 
 .chapter-info {
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 
 .chapter-title {
-  font-size: 24px;
-  font-weight: 600;
+  font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+  font-weight: 650;
   letter-spacing: -0.03em;
+  text-shadow: 0 6px 22px rgba(0,0,0,0.35);
 }
 
 .chapter-desc {
-  color: var(--muted);
-  font-size: 15px;
+  color: rgba(241,244,247,0.82);
+  font-size: 14px;
+  line-height: 1.35;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.32);
 }
 
-/* Botón de ruleta debajo de los recuadros */
-.secondary-btn {
-  margin-top: 18px;
+.experience-card {
+  min-height: 170px;
 }
+
+.experience-card-case {
+  background:
+    radial-gradient(circle at 82% 16%, rgba(117, 205, 255, 0.10), transparent 34%),
+    linear-gradient(135deg, rgba(8,13,22,0.96), rgba(10,18,30,0.92) 58%, rgba(3,6,12,0.98));
+}
+
+.experience-card-roulette {
+  background:
+    radial-gradient(circle at 86% 14%, rgba(231,190,116,0.12), transparent 28%),
+    linear-gradient(135deg, rgba(18,12,25,0.92), rgba(10,18,29,0.94) 60%, rgba(4,6,13,0.98));
+}
+
+@media (max-width: 560px) {
+  .screen#home {
+    padding-inline: 16px;
+    padding-top: 24px;
+    padding-bottom: 34px;
+  }
+
+  .library {
+    gap: 12px;
+  }
+
+  .chapter-card {
+    min-height: 162px;
+    padding: 14px;
+    border-radius: 24px;
+    gap: 14px;
+  }
+
+  .chapter-number {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    font-size: 20px;
+  }
+
+  .chapter-title {
+    font-size: 17px;
+  }
+
+  .chapter-desc {
+    font-size: 13px;
+  }
+
+  .library-switcher {
+    width: 100%;
+  }
+
+  .library-tab {
+    width: 100%;
+  }
+}
+
+@media (min-width: 760px) {
+  .library {
+    gap: 18px;
+  }
+
+  .chapter-card {
+    min-height: 215px;
+    padding: 20px;
+  }
+
+  .library-experiences {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Compact library, with no changes to individual chapters. */
+#home .home-shell {padding-block: 0;}
+#home .home-hero {margin-bottom: 14px;}
+#home .home-hero h2 {font-size: clamp(34px, 6vw, 54px); margin: 8px 0;}
+#home .home-hero .intro-text {font-size:clamp(14px, 3.4vw, 18px);line-height:1.45;margin:8px 0 0;}
+#home .library-panel {margin-top:14px;}
+#home .chapter-card {min-width:0; min-height:clamp(150px, 23vh, 200px); backdrop-filter:none;}
+#home .chapter-card:focus-visible, #home .library-tab:focus-visible, .pc-launch-menu button:focus-visible {outline:2px solid #d6e3ef;outline-offset:3px;}
+#openChapterTwo .chapter-card-overlay {background:linear-gradient(110deg,transparent 15%,#a1efff25 45%,transparent 75%);background-size:200% 100%;animation:library-water 11s ease-in-out infinite alternate;}
+#openChapterThree .chapter-card-overlay {background:radial-gradient(ellipse at 25% 12%,#ffd59520,transparent 60%);animation:library-glow 8s ease-in-out infinite alternate;}
+#openChapterFour .chapter-card-overlay {background:radial-gradient(ellipse at 90% 15%,#d1b0ff19,transparent 65%);animation:library-glow 10s ease-in-out infinite alternate;}
+#openChapterFive .chapter-card-overlay {background:radial-gradient(circle at 84% 19%,#ffdda04a,transparent 23%);animation:library-glow 6s ease-in-out infinite alternate;}
+#openChapterSix .chapter-card-overlay {background:repeating-linear-gradient(0deg,#00000012 0 1px,transparent 1px 5px);}
+@keyframes library-water {from{background-position:0 0}to{background-position:100% 0}}
+@keyframes library-glow {from{opacity:.25}to{opacity:1}}
+.experience-radar {position:absolute;right:12px;top:8px;width:clamp(90px,24%,144px);color:#7195b0;opacity:.7;pointer-events:none;}
+.experience-radar svg {display:block;width:100%;}
+.experience-code {font:600 17px ui-monospace,monospace;letter-spacing:.09em;color:#adc3d4;margin-top:6px;}
+.pc-launch-menu {width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);border:1px solid #526779;border-radius:22px;padding:24px;background:#101923;color:#f2f5f8;box-shadow:0 22px 80px #0009;}
+.pc-launch-menu::backdrop {background:#000b;}
+.pc-launch-menu .pc-launch-kicker {font:12px ui-monospace,monospace;letter-spacing:.11em;color:#adc3d4;margin:0 0 12px;}
+.pc-launch-menu h3 {font-size:25px;letter-spacing:-.03em;margin:0 0 12px;}
+.pc-launch-menu p {font-size:15px;line-height:1.45;color:#c5d0db;margin:0 0 18px;}
+.pc-launch-menu button {font:inherit;font-weight:600;display:block;width:100%;text-align:left;border:1px solid #526779;border-radius:12px;background:#1b2b39;color:#f2f5f8;padding:12px 14px;margin:8px 0;cursor:pointer;}
+.pc-launch-menu button[hidden] {display:none;}
+.pc-launch-menu #pcCancel {background:transparent;}
+@media(max-width:560px){
+  .screen#home {padding:18px 12px 24px;}
+  #home .library {gap:10px;}
+  #home .chapter-card {min-height:146px;padding:12px;gap:9px;border-radius:20px;}
+  #home .chapter-number {width:39px;height:39px;font-size:19px;border-radius:12px;}
+  #home .chapter-title {font-size:clamp(15px,4.2vw,18px);}
+  #home .chapter-desc {font-size:12px;overflow-wrap:anywhere;}
+  #home .library-tab {padding:10px 8px;}
+  #home .library-switcher {padding:5px;}
+}
+@media(min-width:761px) and (max-height:900px){#home.screen{padding-block:18px;}#home .chapter-card{min-height:clamp(148px,20vh,180px);padding:14px;gap:10px;}#home .library{gap:12px;}}
+
+/* Keep titles and chapter numbers above the artwork on every browser. */
+#home .chapter-card-cover > .chapter-number, #home .chapter-card-cover > .chapter-info {position:relative;z-index:3;}
+#home .chapter-card-cover .chapter-desc {color:#f0f0f0;}
+
+@media(prefers-reduced-motion:reduce){#home .chapter-card-overlay{animation:none!important;}#home .chapter-card{transition:none;}}

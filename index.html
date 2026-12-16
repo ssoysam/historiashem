@@ -7,7 +7,7 @@
 
   <link rel="stylesheet" href="css/global.css" />
   <link rel="stylesheet" href="css/cover.css" />
-  <link rel="stylesheet" href="css/library.css" />
+  <link rel="stylesheet" href="css/library.css?v=24-1-covers" />
   <link rel="stylesheet" href="css/chapter1.css" />
   <link rel="stylesheet" href="css/chapter2.css?v=20260829-finalfix" />
   <link rel="stylesheet" href="css/chapter3.css?v=20260829-4" />
@@ -29,55 +29,104 @@
     </section>
 
     <section class="screen" id="home">
-      <div class="home-content">
-        <p class="tiny">INICIO</p>
-        <h2>Nuestros capítulos</h2>
-        <p class="intro-text">Un lugar para guardar lo que somos, poquito a poquito.</p>
-
-        <div class="library">
-          <button class="chapter-card" id="openChapterOne">
-            <span class="chapter-number">I</span>
-            <span class="chapter-info">
-              <span class="chapter-title">Capítulo I</span>
-              <span class="chapter-desc">Un mes contigo</span>
-            </span>
-          </button>
-
-          <button class="chapter-card" id="openChapterTwo">
-            <span class="chapter-number">II</span>
-            <span class="chapter-info">
-              <span class="chapter-title">Capítulo II</span>
-              <span class="chapter-desc">Océano</span>
-            </span>
-          </button>
-
-          <button class="chapter-card chapter-card-vintage" id="openChapterThree">
-            <span class="chapter-number">III</span>
-            <span class="chapter-info">
-              <span class="chapter-title">Capítulo III</span>
-              <span class="chapter-desc">Vintage</span>
-            </span>
-          </button>
-
-          <button type="button" class="chapter-card chapter-card-art" id="openChapterFour">
-            <span class="chapter-number">IV</span>
-            <span class="chapter-info">
-              <span class="chapter-title">Capítulo IV</span>
-              <span class="chapter-desc">Arte</span>
-            </span>
-          </button>
-          <button type="button" class="chapter-card chapter-card-halloween" id="openChapterFive">
-            <span class="chapter-number">V</span>
-            <span class="chapter-info"><span class="chapter-title">Capítulo V</span><span class="chapter-desc">Entre dos mundos · 🎃</span></span>
-          </button>
-          <button type="button" class="chapter-card chapter-card-detective" id="openChapterSix">
-            <span class="chapter-number">VI</span>
-            <span class="chapter-info"><span class="chapter-title">Capítulo VI</span><span class="chapter-desc">Las horas desaparecidas · 🔒</span></span>
-          </button>
+      <div class="home-content home-shell">
+        <div class="home-hero">
+          <p class="tiny">BIBLIOTECA SHEMLUM</p>
+          <h2>Nuestra historia</h2>
+          <p class="intro-text">Un lugar para guardar lo que somos, poquito a poquito.</p>
         </div>
 
-        <button class="secondary-btn" id="openRouletteBtn">Abrir ruleta</button>
+        <div class="library-switcher" role="tablist" aria-label="Secciones de SHEMLUM">
+          <button class="library-tab active" type="button" id="tabChapters" role="tab" aria-controls="chaptersPanel" data-library-tab="chaptersPanel" aria-selected="true">Capítulos</button>
+          <button class="library-tab" type="button" id="tabExperiences" role="tab" aria-controls="experiencesPanel" data-library-tab="experiencesPanel" aria-selected="false">Experiencias</button>
+        </div>
+
+        <section class="library-panel active" id="chaptersPanel" role="tabpanel" aria-labelledby="tabChapters">
+          <div class="library library-chapters">
+            <button class="chapter-card chapter-card-cover" id="openChapterOne" style="background-image:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.25) 45%,rgba(0,0,0,.86)),url('assets/home-covers/chapter1-cover.webp');background-size:cover;background-position:center">
+              <span class="chapter-card-overlay"></span>
+              <span class="chapter-number">I</span>
+              <span class="chapter-info">
+                <span class="chapter-title">Capítulo I</span>
+                <span class="chapter-desc">Un mes contigo</span>
+              </span>
+            </button>
+
+            <button class="chapter-card chapter-card-cover" id="openChapterTwo" style="background-image:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.25) 45%,rgba(0,0,0,.86)),url('assets/home-covers/chapter2-cover.webp');background-size:cover;background-position:center">
+              <span class="chapter-card-overlay"></span>
+              <span class="chapter-number">II</span>
+              <span class="chapter-info">
+                <span class="chapter-title">Capítulo II</span>
+                <span class="chapter-desc">Océano</span>
+              </span>
+            </button>
+
+            <button class="chapter-card chapter-card-cover" id="openChapterThree" style="background-image:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.25) 45%,rgba(0,0,0,.86)),url('assets/home-covers/chapter3-cover.webp');background-size:cover;background-position:center">
+              <span class="chapter-card-overlay"></span>
+              <span class="chapter-number">III</span>
+              <span class="chapter-info">
+                <span class="chapter-title">Capítulo III</span>
+                <span class="chapter-desc">Vintage</span>
+              </span>
+            </button>
+
+            <button type="button" class="chapter-card chapter-card-cover" id="openChapterFour" style="background-image:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.25) 45%,rgba(0,0,0,.86)),url('assets/home-covers/chapter4-cover.webp');background-size:cover;background-position:center">
+              <span class="chapter-card-overlay"></span>
+              <span class="chapter-number">IV</span>
+              <span class="chapter-info">
+                <span class="chapter-title">Capítulo IV</span>
+                <span class="chapter-desc">Arte</span>
+              </span>
+            </button>
+
+            <button type="button" class="chapter-card chapter-card-cover" id="openChapterFive" style="background-image:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.25) 45%,rgba(0,0,0,.86)),url('assets/home-covers/chapter5-cover.webp');background-size:cover;background-position:center">
+              <span class="chapter-card-overlay"></span>
+              <span class="chapter-number">V</span>
+              <span class="chapter-info">
+                <span class="chapter-title">Capítulo V</span>
+                <span class="chapter-desc">Entre dos mundos · 🎃</span>
+              </span>
+            </button>
+
+            <button type="button" class="chapter-card chapter-card-cover chapter-card-case" id="openChapterSix" style="background-image:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.25) 45%,rgba(0,0,0,.86)),url('assets/home-covers/chapter6-cover.webp');background-size:cover;background-position:center">
+              <span class="chapter-card-overlay"></span>
+              <span class="chapter-number">VI</span>
+              <span class="chapter-info">
+                <span class="chapter-title">Capítulo VI</span>
+                <span class="chapter-desc">Las horas desaparecidas · 🔒</span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="library-panel" id="experiencesPanel" role="tabpanel" aria-labelledby="tabExperiences" hidden>
+          <div class="library library-experiences">
+            <button type="button" class="chapter-card experience-card experience-card-case" id="openPuntoCiegoBtn">
+              <span class="experience-radar" aria-hidden="true"><svg viewBox="0 0 144 144"><g fill="none" stroke="currentColor" stroke-width="1"><circle cx="72" cy="72" r="60"/><circle cx="72" cy="72" r="40"/><circle cx="72" cy="72" r="20"/><path d="M12 72H132M72 12V132"/></g><path d="M72 72V12A60 60 0 0 1 124 42Z" fill="currentColor" opacity=".18"/><circle cx="100" cy="50" r="3" fill="#dc656b"/></svg></span><span class="experience-code">PC // 028</span>
+              <span class="chapter-info">
+                <span class="chapter-title">Operación Punto Ciego</span>
+                <span class="chapter-desc">Investigación interactiva · Noviembre de 2026</span>
+              </span>
+            </button>
+
+            <button class="chapter-card experience-card experience-card-roulette" id="openRouletteBtn" type="button">
+              <span class="chapter-number" aria-hidden="true">✦</span>
+              <span class="chapter-info">
+                <span class="chapter-title">Nuestra ruleta</span>
+                <span class="chapter-desc">¿Qué hacemos hoy?</span>
+              </span>
+            </button>
+          </div>
+        </section>
       </div>
+      <dialog id="pcLaunchMenu" class="pc-launch-menu" aria-labelledby="pcLaunchTitle">
+        <p class="pc-launch-kicker">EXPEDIENTE 028 / ACCESO</p>
+        <h3 id="pcLaunchTitle">Operación Punto Ciego</h3>
+        <p id="pcLaunchStatus" aria-live="polite"></p>
+        <button type="button" id="pcContinue">Continuar investigación</button>
+        <button type="button" id="pcNew">Nueva investigación</button>
+        <button type="button" id="pcCancel">Volver a SHEMLUM</button>
+      </dialog>
     </section>
 
     <section class="screen chapter-theme-blue" id="chapter">
@@ -867,7 +916,7 @@ Pizza</textarea>
   </main>
 
 
-  <script src="js/app.js?v=20261125-ivfix"></script>
+  <script src="js/app.js?v=24-final"></script>
   <script src="js/roulette.js"></script>
   <script src="js/chapter4.js?v=20261125-ivfix"></script>
   <script src="js/chapter2.js?v=20260829-finalfix"></script>

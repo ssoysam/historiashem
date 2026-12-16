@@ -18,6 +18,7 @@ const openChapterFour = document.getElementById("openChapterFour");
 const openChapterFive = document.getElementById("openChapterFive");
 const openChapterSix = document.getElementById("openChapterSix");
 const openRouletteBtn = document.getElementById("openRouletteBtn");
+const openPuntoCiegoBtn = document.getElementById("openPuntoCiegoBtn");
 const backHomeFromChapter = document.getElementById("backHomeFromChapter");
 const backHomeFromChapterTwo = document.getElementById("backHomeFromChapterTwo");
 const backHomeFromChapterThree = document.getElementById("backHomeFromChapterThree");
@@ -30,6 +31,35 @@ const pageOne = document.getElementById("pageOne");
 const pageTwo = document.getElementById("pageTwo");
 
 let transitionInProgress = false;
+
+const libraryTabs = Array.from(document.querySelectorAll("[data-library-tab]"));
+const libraryPanels = Array.from(document.querySelectorAll(".library-panel"));
+
+function activateLibraryPanel(panelId) {
+  libraryTabs.forEach((tab) => {
+    const active = tab.dataset.libraryTab === panelId;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", active ? "true" : "false");
+    tab.tabIndex = active ? 0 : -1;
+  });
+
+  libraryPanels.forEach((panel) => {
+    const active = panel.id === panelId;
+    panel.classList.toggle("active", active);
+    panel.hidden = !active;
+  });
+}
+
+libraryTabs.forEach((tab) => {
+  tab.addEventListener("click", () => activateLibraryPanel(tab.dataset.libraryTab));
+  tab.addEventListener("keydown", e => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    const next = e.key === "Home" ? libraryTabs[0] : e.key === "End" ? libraryTabs[libraryTabs.length - 1] : libraryTabs[(libraryTabs.indexOf(tab) + 1) % libraryTabs.length];
+    activateLibraryPanel(next.dataset.libraryTab); next.focus();
+  });
+});
+
 
 function goToScreen(current, next) {
   if (!current || !next || current === next || transitionInProgress) return;
@@ -91,8 +121,41 @@ openChapterSix?.addEventListener("click", () => {
 });
 
 openRouletteBtn?.addEventListener("click", () => {
+  activateLibraryPanel("experiencesPanel");
   goToScreen(screens.home, screens.roulette);
 });
+
+const pcMenu = document.getElementById("pcLaunchMenu");
+const pcStatus = document.getElementById("pcLaunchStatus");
+const pcContinue = document.getElementById("pcContinue");
+const pcNew = document.getElementById("pcNew");
+const pcKeys = ["pc028-stage-v12", "pc028-draft-v23", "pc028-notes-v12"];
+function launchPC() {
+  pcMenu.close();
+  openPuntoCiegoBtn.focus();
+  if (typeof window.openPuntoCiego === "function") window.openPuntoCiego();
+}
+openPuntoCiegoBtn?.addEventListener("click", () => {
+  activateLibraryPanel("experiencesPanel");
+  let stage = 0, saved = false;
+  try {
+    stage = Math.max(0, Math.min(5, Math.trunc(Number(localStorage.getItem(pcKeys[0])) || 0)));
+    saved = stage > 0 || pcKeys.some(k => localStorage.getItem(k) !== null);
+  } catch {}
+  pcStatus.textContent = stage === 5 ? "Expediente resuelto. Puedes consultar el cierre o iniciar de nuevo." : saved ? "Hay una investigación guardada en este navegador." : "No hay una investigación guardada. Todo listo para empezar.";
+  pcContinue.textContent = stage === 5 ? "Consultar expediente resuelto" : "Continuar investigación";
+  pcContinue.hidden = !saved;
+  pcMenu.showModal();
+});
+pcContinue?.addEventListener("click", launchPC);
+pcNew?.addEventListener("click", () => {
+  if (!pcContinue.hidden && !confirm("¿Iniciar desde cero? Se borrarán el progreso, las respuestas y las notas de este caso en este navegador.")) return;
+  try { pcKeys.forEach(k => localStorage.removeItem(k)); }
+  catch { pcStatus.textContent = "No fue posible borrar el progreso. Puedes reiniciar desde el expediente."; return; }
+  launchPC();
+});
+document.getElementById("pcCancel")?.addEventListener("click", () => pcMenu.close());
+
 
 backHomeFromChapter?.addEventListener("click", () => {
   goToScreen(screens.chapter, screens.home);
@@ -129,3 +192,6 @@ prevPageBtn?.addEventListener("click", () => {
   pageOne?.classList.add("active-page");
   window.scrollTo({ top: 0, behavior: "auto" });
 });
+
+
+activateLibraryPanel("chaptersPanel");
