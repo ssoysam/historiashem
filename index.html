@@ -14,7 +14,9 @@
   <link rel="stylesheet" href="css/chapter4.css?v=20260928-v4" />
   <link rel="stylesheet" href="css/roulette.css" />
   <link rel="stylesheet" href="css/chapter5.css?v=20261027-1" />
-  <link rel="stylesheet" href="css/chapter6.css?v=20261125-final-noir" />
+  <link rel="stylesheet" href="css/chapter6.css?v=27-3" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Special+Elite&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/chapter7.css?v=33-final" />
 </head>
 <body>
   <main class="app">
@@ -43,6 +45,15 @@
 
         <section class="library-panel active" id="chaptersPanel" role="tabpanel" aria-labelledby="tabChapters">
           <div class="library library-chapters">
+            <button type="button" class="chapter-card chapter-card-cover" id="openChapterSeven">
+              <span class="chapter-card-overlay"></span>
+              <span class="chapter-number">VII</span>
+              <span class="chapter-info">
+                <span class="chapter-title">Capítulo VII</span>
+                <span class="chapter-desc">El expreso de los recuerdos</span>
+              </span>
+            </button>
+
             <button class="chapter-card chapter-card-cover" id="openChapterOne" style="background-image:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.25) 45%,rgba(0,0,0,.86)),url('assets/home-covers/chapter1-cover.webp');background-size:cover;background-position:center">
               <span class="chapter-card-overlay"></span>
               <span class="chapter-number">I</span>
@@ -913,6 +924,92 @@ Pizza</textarea>
       </div>
     </section>
 
+<section id="chapter7" class="screen" aria-label="Capítulo VII. El expreso de los recuerdos" data-view="cover">
+  <div id="v7Room" hidden>
+    <div id="v7RoomScene">
+      <img id="v7Interior" alt="Nuestra cabaña con el árbol de Navidad, la chimenea y la carta en la mesa" draggable="false">
+      <canvas id="v7Firelight" aria-hidden="true"></canvas>
+      <div id="v7Album" aria-label="Fotos del árbol"></div>
+      <button type="button" id="v7Note" aria-label="Abrir la carta para Lupita"><span>Leer mi carta</span></button>
+      <button type="button" id="v7Fire" aria-label="Avivar el fuego"></button>
+    </div>
+    <nav id="v7Pan" aria-label="Recorrer la cabaña">
+      <button type="button">Árbol</button><button type="button">Mesa</button><button type="button">Chimenea</button>
+    </nav>
+    <div id="v7Tip" aria-live="polite"></div>
+  </div>
+  <div class="v7-stage" aria-hidden="true">
+    <div class="v7-picture"><img id="v7Backdrop" alt=""><canvas id="v7Fx"></canvas><div class="v7-lamp"></div>
+      <div id="v7Leaf"><img alt="" draggable="false"></div>
+      <div id="v7Turn"><i></i></div></div>
+    <div class="v7-shade"></div>
+  </div>
+  <header class="v7-nav">
+    <button type="button" id="v7Home" aria-label="Volver a la biblioteca">
+      <svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></svg><span>SHEMLUM</span>
+    </button>
+    <div>
+      <button type="button" class="v7-icon" id="v7Motion" aria-label="Pausar movimiento" title="Pausar movimiento">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.4"/></svg>
+      </button>
+      <button type="button" class="v7-icon" id="v7Sound" aria-pressed="false" aria-label="Activar sonido" title="Activar sonido">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="v7Waves" d="m16 10 5 5m0-5-5 5"/></svg>
+      </button>
+    </div>
+  </header>
+  <div id="v7Intro">
+    <div class="v7-titles">
+      <div class="v7-eyebrow">Capítulo VII</div>
+      <h2>El expreso<br><em>de los recuerdos</em></h2>
+      <div class="v7-divider" aria-hidden="true">✧</div>
+      <div class="v7-date">28 de diciembre de 2026</div>
+    </div>
+    <button type="button" id="v7Start" class="v7-gold">
+      <svg viewBox="0 0 30 24"><g transform="rotate(-16 15 12)"><path d="M3 5h24v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6z"/><path d="M19 6v12" stroke-dasharray="1.5 3"/></g></svg>
+      Comenzar el viaje
+    </button>
+  </div>
+  <div id="v7Explore" hidden>
+    <div class="v7-welcome">
+      <div class="v7-eyebrow">Vagón VII</div>
+      <h2>Para ti, <em>Lupita</em></h2>
+      <div id="v7Prompt" aria-live="polite">Toca los destellos del vagón.</div>
+    </div>
+    <div id="v7Points">
+      <button type="button" data-action="memories" aria-label="Ver las siete postales" style="--delay:0s"><span>Postales</span></button>
+      <button type="button" data-action="key" aria-label="Examinar la llave" style="--delay:-1s"><span>Llave</span></button>
+      <button type="button" data-action="cup" aria-label="Ver el chocolate" style="--delay:-1.5s"><span>Chocolate</span></button>
+      <button type="button" data-action="glass" aria-label="Mirar por la ventana" style="--delay:-.5s"><span>Ventana</span></button>
+    </div>
+  </div>
+  <button type="button" id="v7Return" class="v7-gold" hidden>Volver al asiento</button>
+  <div id="v7Arrival" hidden>
+    <div class="v7-eyebrow">Última parada</div>
+    <h2>La cabaña <em>de nuestros sueños</em></h2>
+    <button type="button" class="v7-gold" id="v7Walk">Acercarme a la puerta</button>
+  </div>
+  <div id="v7Door" hidden>
+    <button type="button" id="v7Lock" aria-label="Abrir la cerradura con la llave del tren"></button>
+    <button type="button" class="v7-gold" id="v7Unlock"><svg viewBox="0 0 28 24"><circle cx="7" cy="12" r="5"/><path d="M12 12h14m-6 0v4m4-4v5"/></svg>Usar la llave</button>
+  </div>
+  <div id="v7Station" aria-live="polite" hidden>
+    <div class="v7-eyebrow">Próxima parada</div>
+    <em>Nuestra cabaña</em>
+  </div>
+  <div id="v7Fade" aria-hidden="true"></div>
+  <dialog id="v7Dialog" aria-label="Recuerdo de viaje">
+    <div class="v7-modal">
+      <button type="button" class="v7-icon v7-close" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      <div id="v7Contents"></div>
+    </div>
+  </dialog>
+  <audio preload="none" id="v7Logs" loop src="assets/chapter7/lenasuave.mp3"></audio>
+  <audio preload="none" id="v7Click" src="assets/chapter7/cerradura.mp3"></audio>
+  <audio preload="none" id="v7Train" loop src="assets/chapter7/rieles.mp3"></audio>
+  <audio preload="none" id="v7Wind" loop src="assets/chapter7/invierno.mp3"></audio>
+  <audio preload="none" id="v7Horn" src="assets/chapter7/silbato.mp3"></audio>
+</section>
+
   </main>
 
 
@@ -924,5 +1021,6 @@ Pizza</textarea>
   <script src="js/chapter5.js?v=20261027-1"></script>
   <script src="js/chapter6.js?v=20261125-4"></script>
   <script src="punto-ciego/bridge.js?v=23"></script>
+  <script src="js/chapter7.js?v=33-final"></script>
 </body>
 </html>
